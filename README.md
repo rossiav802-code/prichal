@@ -1,66 +1,57 @@
-# Причал
+# ⚓ Prichal
 
-Лента с постами, лайками и комментариями. Регистрация и хранение данных — через Supabase (облачная база). Клик на своё имя в шапке — показывает только твои записи.
+A minimalist social feed app — posts, likes, and comments, styled like an old paper journal. Built with React and Supabase.
 
-## Шаг 1. Установка
+## 🚀 Live Demo
+
+[→ Open Prichal](https://rossiav802-code.github.io/prichal/)
+
+---
+
+## ✨ Features
+
+- ✅ Sign up and log in with email/password
+- 📝 Create and publish posts
+- ⚓ Like posts (anchor-drop animation)
+- 💬 Comment on posts
+- 👤 Personal profile page — see only your own posts
+- 🎨 Warm paper/navy/rust theme with Fraunces serif font
+- 📱 Fully responsive design
+
+---
+
+## 🛠 Tech Stack
+
+`React` `JavaScript` `Supabase` `Vite`
+
+- React (plain JSX, no TypeScript)
+- Supabase — authentication, database, row-level security
+- Vite — build tool
+- Plain CSS, no UI framework
+
+---
+
+## 📦 Project Structure
+
+```
+prichal/
+  src/
+    components/   — Header, Auth, PostCard, PostComposer, LikeButton, CommentList
+    lib/          — Supabase client and data queries
+    App.jsx        — main app logic and routing between feed/profile
+  supabase/
+    schema.sql    — database tables, RLS policies, auto-profile trigger
+```
+
+## ⚙️ Running Locally
 
 ```
 npm install
-```
-
-## Шаг 2. Проект в Supabase
-
-1. supabase.com → зарегистрироваться → **New project**.
-2. Название, пароль от базы (просто сохрани где-то), регион — любой.
-3. Подождать 1-2 минуты, пока проект соберётся.
-
-## Шаг 3. Таблицы
-
-1. Слева **SQL Editor** → **New query**.
-2. Открыть файл `supabase/schema.sql` из этой папки, скопировать весь текст, вставить в редактор.
-3. Нажать **Run**. Должно появиться "Success".
-
-## Шаг 4. Отключить подтверждение почты
-
-Это важно — без этого шага раньше были проблемы со входом.
-
-1. Слева **Authentication → Providers → Email**.
-2. Найти переключатель **Confirm email**, выключить его.
-3. Сохранить.
-
-Теперь регистрация работает сразу, без писем и подтверждений.
-
-## Шаг 5. Ключи проекта
-
-1. Слева **Settings → API**.
-2. Скопировать **Project URL** (выглядит как `https://xxxxx.supabase.co`) — это не IP-адрес, а именно ссылка с `https://`.
-3. Скопировать **anon public key** — длинная строка.
-
-## Шаг 6. Вставить ключи
-
-Переименовать `.env.example` в `.env`, открыть и вписать:
-
-```
-VITE_SUPABASE_URL=вставленный сюда Project URL
-VITE_SUPABASE_ANON_KEY=вставленный сюда anon key
-```
-
-## Шаг 7. Запуск
-
-```
 npm run dev
 ```
 
-Открыть ссылку из терминала (обычно `http://localhost:5173`).
+Requires a Supabase project — see `supabase/schema.sql` for the database schema and `.env.example` for required environment variables.
 
-## Если что-то не работает
+## 👤 Author
 
-Открыть сайт → F12 → вкладка Console → скопировать текст красной ошибки как есть.
-
-## Структура
-
-- `src/App.jsx` — вся логика: авторизация, лента, профиль
-- `src/components/` — интерфейс, каждый кусок в своём файле
-- `src/lib/supabaseClient.js` — подключение к Supabase
-- `src/lib/posts.js` — запросы к базе (посты, лайки, комментарии)
-- `supabase/schema.sql` — таблицы, права доступа, автосоздание профиля при регистрации
+[rossiav802-code](https://github.com/rossiav802-code)
